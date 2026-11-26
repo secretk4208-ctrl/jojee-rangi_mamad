@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff3f7">
+<title>دفتر کوچولوی من | پیگیری روزانه</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{
+  --pink:#e98eae;--pink-dark:#c65f89;--rose:#fff0f5;--lav:#f2efff;
+  --cream:#fffaf3;--ink:#574653;--muted:#9b8794;--line:#f3dce6;
+  --green:#80b99d;--shadow:0 12px 35px rgba(180,112,143,.13);
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px 14px 40px;background:
+ radial-gradient(circle at 8% 5%,#fce3ed 0,transparent 28%),
+ radial-gradient(circle at 95% 25%,#eae6ff 0,transparent 26%),
+ linear-gradient(145deg,#fff9f7,#fff2f6 55%,#f8f5ff);
+ color:var(--ink);font-family:"Vazirmatn",Tahoma,sans-serif}
+.wrap{max-width:570px;margin:auto}
+.top{text-align:center;margin:8px 0 20px}
+.eyebrow{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:30px;padding:6px 14px;color:var(--pink-dark);font-size:12px;box-shadow:0 4px 14px #e9b6ca30}
+h1{font-size:29px;margin:12px 0 4px;font-weight:800;letter-spacing:-.5px}
+.sub{color:var(--muted);font-size:13px}
+.card{background:rgba(255,255,255,.88);border:1px solid #fff;border-radius:25px;padding:19px;box-shadow:var(--shadow);margin:13px 0;backdrop-filter:blur(8px)}
+.date-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.date-label{font-weight:700;font-size:14px}
+input[type=date]{font:inherit;color:var(--pink-dark);border:1px solid var(--line);border-radius:13px;padding:8px 10px;background:#fff8fb;max-width:160px}
+.progress-wrap{display:flex;align-items:center;gap:17px;margin-top:17px}
+.ring{width:88px;height:88px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--pink) 0deg,#f7e5ec 0deg);position:relative}
+.ring:before{content:"";position:absolute;inset:8px;background:white;border-radius:50%}
+.ring strong{z-index:1;font-size:20px;color:var(--pink-dark)}
+.progress-copy{flex:1}
+.progress-copy b{font-size:15px}
+.progress-copy p{font-size:12px;color:var(--muted);margin:5px 0 0;line-height:1.8}
+.section-title{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin:5px 3px 13px}
+.section-title span{font-size:19px}
+.task{display:flex;align-items:center;gap:12px;padding:13px 12px;margin:8px 0;border:1px solid #f5e7ed;border-radius:17px;background:linear-gradient(100deg,#fff,#fff9fb);transition:.2s}
+.task:has(input:checked){background:#f4fbf7;border-color:#d9eee2}
+.task input{appearance:none;width:22px;height:22px;border:2px solid #e9b7ca;border-radius:8px;flex:none;cursor:pointer;position:relative;background:#fff}
+.task input:checked{background:var(--green);border-color:var(--green)}
+.task input:checked:after{content:"✓";position:absolute;color:white;font-weight:800;left:4px;top:-1px;font-size:15px}
+.task-text{flex:1}
+.task-title{font-size:13px;font-weight:700}
+.task-note{font-size:11px;color:var(--muted);margin-top:2px}
+.task .emoji{font-size:20px}
+.task:has(input:checked) .task-title{color:#719d87}
+.prayer-list{display:flex;flex-direction:column;gap:9px}
+.prayer-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 10px;border:1px solid #f5e7ed;border-radius:16px;background:linear-gradient(100deg,#fff,#fff9fb)}
+.prayer-main{display:flex;align-items:center;gap:8px;flex:1;min-width:118px;font-size:13px;font-weight:700;cursor:pointer}
+.prayer-main input,.qaza input{appearance:none;width:20px;height:20px;border:2px solid #e9b7ca;border-radius:7px;flex:none;cursor:pointer;position:relative;background:#fff}
+.prayer-main input:checked,.qaza input:checked{background:var(--green);border-color:var(--green)}
+.prayer-main input:checked:after,.qaza input:checked:after{content:"✓";position:absolute;color:white;font-weight:800;left:3px;top:-2px;font-size:14px}
+.prayer-emoji{font-size:18px}
+.prayer-time{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--muted)}
+.prayer-time input{width:91px;max-width:100%;font:inherit;font-size:12px;color:var(--pink-dark);border:1px solid var(--line);border-radius:9px;padding:5px;background:#fff}
+.qaza{display:flex;align-items:center;gap:4px;font-size:10px;color:#a16c84;cursor:pointer}
+.qaza input{width:17px;height:17px;border-radius:6px}
+.qaza input:checked:after{left:2px;top:-3px;font-size:13px}
+.prayer-summary{text-align:center;color:var(--pink-dark);font-size:11px;font-weight:700;padding:9px 5px 2px}
+@media(max-width:390px){.prayer-row{gap:7px}.prayer-main{min-width:105px}.prayer-time input{width:82px}}
+
+
+.love-note{position:relative;margin:10px 4px 14px;padding:12px 15px 12px 38px;
+ border:1px dashed #e9b4c9;border-radius:18px;
+ background:linear-gradient(120deg,#fff8fb,#f8f5ff);
+ color:#a16c86;font-size:12px;line-height:2;text-align:center;
+ box-shadow:0 5px 16px rgba(180,112,143,.08)}
+.love-note:before{content:"♡";position:absolute;left:13px;top:7px;
+ color:#df8eae;font-size:20px}
+.love-note small{display:block;color:#c18da5;font-size:10px;margin-top:2px}
+
+.quote{text-align:center;background:linear-gradient(120deg,#fff0f5,#f4f0ff);color:#9a6c85;font-size:13px;line-height:2}
+.actions{display:flex;gap:9px;margin-top:14px}
+button{font:inherit;border:0;border-radius:14px;padding:11px 14px;cursor:pointer;font-weight:700;font-size:12px}
+.primary{background:linear-gradient(135deg,#e995b4,#d7799d);color:white;flex:1;box-shadow:0 6px 15px #df91ae44}
+.secondary{background:#f8f0f5;color:#96788a}
+.foot{text-align:center;color:#b29eaa;font-size:11px;margin-top:18px}
+.sparkle{color:#e6a1ba}
+@media(max-width:380px){h1{font-size:25px}.card{padding:15px}.progress-wrap{gap:12px}}
+
+.week-nav{display:flex;gap:7px;margin:4px 0 12px}
+.week-nav button{flex:1;padding:9px 5px}
+.week-range{text-align:center;color:var(--pink-dark);font-size:12px;font-weight:700;margin:5px 0 13px}
+.week-chart{display:flex;flex-direction:column;gap:11px}
+.week-row{display:grid;grid-template-columns:105px 1fr 38px;align-items:center;gap:8px}
+.week-name{font-size:11px;color:#846b7b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.week-track{height:13px;border-radius:20px;background:#faedf2;overflow:hidden}
+.week-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#f9dce7,#e98eae,#bd4f7d);transition:width .35s ease}
+.week-value{text-align:left;font-size:10px;color:var(--pink-dark);font-weight:700}
+.week-empty{text-align:center;color:var(--muted);font-size:11px;line-height:2;padding:10px 5px}
+.week-legend{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-size:10px;margin-top:13px}
+.legend-light,.legend-dark{width:13px;height:13px;border-radius:4px;display:inline-block}
+.legend-light{background:#f9dce7}.legend-dark{background:#bd4f7d}
+.confetti-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9999}
+.confetti-piece{position:absolute;top:-18px;width:9px;height:15px;border-radius:3px;opacity:0;animation:confetti-fall 2.7s ease-out forwards}
+@keyframes confetti-fall{0%{transform:translate3d(0,-10px,0) rotate(0);opacity:1}80%{opacity:1}100%{transform:translate3d(var(--drift),105vh,0) rotate(900deg);opacity:0}}
+@media(max-width:390px){.week-row{grid-template-columns:88px 1fr 34px}.week-name{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.confetti-piece,.week-fill{animation:none!important;transition:none!important}}
+
+
+.meal-checks,.water-checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.meal-checks label{display:flex;align-items:center;gap:5px;padding:6px 9px;border-radius:12px;background:#fff2f7;color:#9b6b82;font-size:11px;cursor:pointer}
+.meal-checks input,.water-checks input{accent-color:#80b99d;width:16px;height:16px}
+.water-checks label{display:grid;place-items:center;width:34px;height:34px;border:1px solid #dcecf5;border-radius:11px;background:#f4fbff;cursor:pointer;font-size:17px}
+.water-checks label:has(input:checked){background:#e2f5fc;border-color:#8ecce2;box-shadow:0 3px 9px #8ecce233}
+.water-checks input{position:absolute;opacity:0;width:1px;height:1px}
+.water-checks label:has(input:checked) span{transform:scale(1.2)}
+.confetti-piece{position:absolute;top:-25px;width:10px;height:18px;border-radius:3px;opacity:0;animation:confetti-fall 3.2s cubic-bezier(.15,.65,.25,1) forwards;box-shadow:0 2px 8px #c65f8940}
+.confetti-piece.star{width:auto;height:auto;background:transparent!important;font-size:22px;box-shadow:none}
+.celebrate-banner{position:fixed;z-index:10000;left:50%;top:42%;transform:translate(-50%,-50%) scale(.5);opacity:0;padding:17px 24px;border-radius:24px;background:linear-gradient(135deg,#fff,#fff0f6);border:2px solid #f3c1d4;box-shadow:0 15px 55px #a84c7855;color:#bd4f7d;font-weight:800;font-size:22px;text-align:center;white-space:nowrap;animation:banner-pop 2.8s ease forwards;pointer-events:none}
+.celebrate-banner small{display:block;font-size:12px;margin-top:5px;color:#98758a}
+@keyframes banner-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(-8deg)}14%{opacity:1;transform:translate(-50%,-50%) scale(1.08) rotate(2deg)}24%{transform:translate(-50%,-50%) scale(1) rotate(0)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-58%) scale(.9)}}
+@keyframes confetti-fall{0%{transform:translate3d(0,-15px,0) rotate(0) scale(.5);opacity:0}10%{opacity:1;transform:translate3d(0,8vh,0) rotate(90deg) scale(1.15)}100%{transform:translate3d(var(--drift),110vh,0) rotate(1200deg) scale(.7);opacity:0}}
+
+
+.schedule-card{overflow:hidden}.schedule-switch{display:flex;gap:8px;margin:0 0 12px}.schedule-switch button{flex:1;border:1px solid #f0d4df;background:#fff7fa;color:#a16c84}.schedule-switch button.active{background:linear-gradient(135deg,#e995b4,#d7799d);color:#fff;border-color:transparent;box-shadow:0 5px 13px #df91ae33}.schedule-hint{text-align:center;color:var(--muted);font-size:11px;margin:0 0 10px}.schedule-scroll{overflow-x:auto;border-radius:15px;-webkit-overflow-scrolling:touch}.schedule-table{border-collapse:separate;border-spacing:3px;width:100%;min-width:720px;font-size:10px;text-align:center}.schedule-table th{background:#f8dfe9;color:#9e5877;padding:9px 5px;border-radius:9px;white-space:nowrap}.schedule-table td{background:#fff8fb;border:1px solid #f5e7ed;padding:8px 5px;border-radius:9px;line-height:1.7;min-width:78px}.schedule-table td:first-child{background:#f6efff;color:#876b99;font-weight:800;min-width:55px}.schedule-table .optional-cell{background:#fffaf0;color:#a27c43}.schedule-table .off-cell{background:#f4f8ff;color:#7387a6}.schedule-legend{font-size:10px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.9}
+
+
+.class-card{border:1px solid #f1d8e3}.class-week-label{text-align:center;background:#fff0f6;color:#b66e8b;border-radius:12px;padding:8px;font-size:12px;font-weight:800;margin-bottom:10px}.class-check{display:flex;align-items:center;gap:10px;padding:12px;margin:7px 0;border:1px solid #f3e2e9;border-radius:14px;background:#fffafd;font-size:12px}.class-check input{width:20px;height:20px;accent-color:#d7799d}.class-note{text-align:center;color:var(--muted);font-size:10px;margin:10px 0 0}.class-empty{text-align:center;color:var(--muted);font-size:12px;padding:14px;background:#fff9fb;border-radius:13px}
+
+</style>
+</head>
+<body>
+<div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">🌷 قدم‌های کوچیک، حالِ بهتر</div>
+    <h1>دفتر کوچولوی من <span class="sparkle">✧</span></h1>
+    <div class="sub">قرار نیست کامل باشم؛ فقط کافیه ادامه بدم ♡</div>
+  </header>
+
+
+  <section class="card">
+    <div class="date-row">
+      <div class="date-label">📅 روزِ من</div>
+      <input id="date" type="date" aria-label="انتخاب تاریخ">
+    </div>
+    <div class="progress-wrap">
+      <div class="ring" id="ring"><strong id="percent">۰٪</strong></div>
+      <div class="progress-copy">
+        <b id="progressTitle">شروع قشنگت مبارک! 🌸</b>
+        <p id="progressText">هر تیکی که می‌زنی، یعنی برای خودت وقت گذاشتی.</p>
+      </div>
+    </div>
+  </section>
+
+<section class="card schedule-card">
+    <div class="section-title"><span>🎓</span> جدول برنامه هفتگی دانشگاه</div>
+    <div class="schedule-switch" role="group" aria-label="انتخاب نوع هفته"><button type="button" class="active" id="evenWeekBtn" aria-pressed="true">هفته زوج</button><button type="button" id="oddWeekBtn" aria-pressed="false">هفته فرد</button></div>
+    <p class="schedule-hint" id="scheduleHint">برنامه هفته زوج — برای دیدن برنامه هفته فرد، دکمه بالا را بزن.</p>
+    <div class="schedule-scroll"><table class="schedule-table" aria-label="برنامه هفتگی دانشگاه"><thead><tr><th>ساعت</th><th>شنبه</th><th>یکشنبه</th><th>دوشنبه</th><th>سه‌شنبه</th><th>چهارشنبه</th><th>پنجشنبه</th><th>جمعه</th></tr></thead><tbody id="scheduleBody"></tbody></table></div>
+    <div class="schedule-legend">🟡 پنجشنبه: برنامه اختیاری؛ اگر مهمان داشتی انجام ندادنش اشکالی نداره. &nbsp; 🔵 جمعه: تعطیل از درس و مخصوص خانواده و استراحت. 💗</div>
+  </section>
+
+  <section class="card class-card" id="todayClassesCard">
+    <div class="section-title"><span>🏫</span> کلاس‌های امروز من</div>
+    <div class="class-week-label" id="classWeekLabel">هفته زوج</div>
+    <div id="todayClassesList"></div>
+    <p class="class-note" id="classNote">اگر در کلاس حاضر شدی، تیکش رو بزن؛ غیبت یا تعطیلی هم اشکالی نداره. 💗</p>
+  </section>
+
+<div class="love-note">「من پشتتم خوشگلم؛ قول می‌دم نفر اول می‌شی. ❣️🥹 خعلی عاشقتم دخترِ خوشگل و باهوشم!」<small>— محمد ❤️</small></div>
+  <section class="card">
+    <div class="section-title"><span>🤍</span> عبادت و آرامش</div>
+    <div class="prayer-list" aria-label="پیگیری پنج نماز روزانه">
+      <div class="prayer-row">
+        <label class="prayer-main"><input type="checkbox" data-id="prayer-fajr"><span class="prayer-emoji">🌅</span><span>نماز صبح</span></label>
+        <label class="prayer-time">ساعت <input type="time" data-time="prayer-fajr-time" aria-label="ساعت نماز صبح"></label>
+        <label class="qaza"><input type="checkbox" data-id="qaza-fajr"><span>قضا</span></label>
+      </div>
+      <div class="prayer-row">
+        <label class="prayer-main"><input type="checkbox" data-id="prayer-dhuhr"><span class="prayer-emoji">☀️</span><span>نماز ظهر</span></label>
+        <label class="prayer-time">ساعت <input type="time" data-time="prayer-dhuhr-time" aria-label="ساعت نماز ظهر"></label>
+        <label class="qaza"><input type="checkbox" data-id="qaza-dhuhr"><span>قضا</span></label>
+      </div>
+      <div class="prayer-row">
+        <label class="prayer-main"><input type="checkbox" data-id="prayer-asr"><span class="prayer-emoji">🌤️</span><span>نماز عصر</span></label>
+        <label class="prayer-time">ساعت <input type="time" data-time="prayer-asr-time" aria-label="ساعت نماز عصر"></label>
+        <label class="qaza"><input type="checkbox" data-id="qaza-asr"><span>قضا</span></label>
+      </div>
+      <div class="prayer-row">
+        <label class="prayer-main"><input type="checkbox" data-id="prayer-maghrib"><span class="prayer-emoji">🌇</span><span>نماز مغرب</span></label>
+        <label class="prayer-time">ساعت <input type="time" data-time="prayer-maghrib-time" aria-label="ساعت نماز مغرب"></label>
+        <label class="qaza"><input type="checkbox" data-id="qaza-maghrib"><span>قضا</span></label>
+      </div>
+      <div class="prayer-row">
+        <label class="prayer-main"><input type="checkbox" data-id="prayer-isha"><span class="prayer-emoji">🌙</span><span>نماز عشاء</span></label>
+        <label class="prayer-time">ساعت <input type="time" data-time="prayer-isha-time" aria-label="ساعت نماز عشاء"></label>
+        <label class="qaza"><input type="checkbox" data-id="qaza-isha"><span>قضا</span></label>
+      </div>
+    </div>
+    <div class="prayer-summary" id="prayerSummary">۰ از ۵ نماز ثبت شده</div>
+    <label class="task"><input type="checkbox" data-id="tajweed"><span class="emoji">📖</span><span class="task-text"><div class="task-title">تجوید قرآن</div><div class="task-note">۱۵ تا ۲۰ دقیقه تمرین</div></span></label>
+  </section>
+
+<div class="love-note">「قول می‌دم انقدر درس‌ها رو یاد بگیری که دیگه برای امتحان استرس نداشته باشی؛ خودت با ذوق بری سراغشون. 🥹」<small>— محمد ❤️</small></div>
+  <section class="card">
+    <div class="section-title"><span>🌱</span> درس و هنر</div>
+    <label class="task"><input type="checkbox" data-id="study"><span class="emoji">📚</span><span class="task-text"><div class="task-title">مطالعه درس‌های دانشگاه</div><div class="task-note">شنبه تا چهارشنبه: ۲ تا ۳ ساعت، با استراحت‌های کوتاه</div><div class="study-day-note" id="studyDayNote">پنجشنبه اختیاری؛ جمعه استراحت از درس 💗</div></span></label>
+    <label class="task"><input type="checkbox" data-id="sewing"><span class="emoji">🧵</span><span class="task-text"><div class="task-title">سوزن‌دوزی</div><div class="task-note">۲۰ نخِ سه‌وجبی</div></span></label>
+  </section>
+
+<div class="love-note">「یادت نره ممد خعلی دوست داره؛ ان‌شاءالله برترین نمره‌ی دانشگاه رو بیاری خوشگلم. 🥹🥹❣️」<small>— محمد ❤️</small></div>
+  <section class="card">
+    <div class="section-title"><span>🧸</span> مراقبت از خودم</div>
+    <label class="task"><input type="checkbox" data-id="skincare"><span class="emoji">🧴</span><span class="task-text"><div class="task-title">مراقبت پوست</div><div class="task-note">روتین ساده صبح و شب</div></span></label>
+    <label class="task"><input type="checkbox" data-id="sleep"><span class="emoji">🌙</span><span class="task-text"><div class="task-title">آماده شدن برای خواب</div><div class="task-note">کمی زودتر آروم شو و گوشی رو کنار بذار</div></span></label>
+  </section>
+
+  <section class="card">
+    <div class="section-title"><span>🍓</span> غذا و آبِ امروز</div>
+    <div class="task"><span class="emoji">🥣</span><span class="task-text"><div class="task-title">وعده‌های غذایی</div><div class="task-note">هر وعده‌ای رو که خوردی تیک بزن</div>
+      <div class="meal-checks">
+        <label><input type="checkbox" data-id="breakfast"> صبحانه</label>
+        <label><input type="checkbox" data-id="lunch"> ناهار</label>
+        <label><input type="checkbox" data-id="dinner"> شام</label>
+      </div>
+    </span></div>
+    <div class="task water-task"><span class="emoji">💧</span><span class="task-text"><div class="task-title">آب خوردن</div><div class="task-note">هر لیوان آب رو علامت بزن؛ هدف پیشنهادی: ۶ لیوان، با توجه به تشنگی و فعالیتت</div>
+      <div class="water-checks"><label title="لیوان 1"><input type="checkbox" data-id="water-1"><span>💧</span></label><label title="لیوان 2"><input type="checkbox" data-id="water-2"><span>💧</span></label><label title="لیوان 3"><input type="checkbox" data-id="water-3"><span>💧</span></label><label title="لیوان 4"><input type="checkbox" data-id="water-4"><span>💧</span></label><label title="لیوان 5"><input type="checkbox" data-id="water-5"><span>💧</span></label><label title="لیوان 6"><input type="checkbox" data-id="water-6"><span>💧</span></label></div>
+    </span></div>
+  </section>
+
+<div class="love-note">「من فدای دختر بابا بشم. 🥹🥹🥲🫂」<small>— محمد ❤️</small></div>
+<div class="love-note">「این مرد، ان‌شاءالله‌الرحمن‌الرحیم، همیشه پشتِ دخترشه؛ قول می‌دم برترین باشی با من. 🥹🫂」<small>— محمد ❤️</small></div>
+  <section class="card quote" id="quote">«قرار نیست همه‌چیز رو یک‌روزه درست کنی؛ فقط امروز رو زندگی کن.» ✨</section>
+  <div class="actions">
+    <button class="primary" id="reset">شروع دوباره‌ی این روز ↻</button>
+    <button class="secondary" onclick="window.print()">چاپ 🖨️</button>
+  </div>
+    <section class="card week-card">
+    <div class="section-title"><span>🗓️</span> هفته‌ی من</div>
+    <div class="week-nav">
+      <button class="secondary" id="prevDay">روز قبل</button>
+      <button class="secondary" id="todayBtn">امروز</button>
+      <button class="secondary" id="nextDay">روز بعد</button>
+    </div>
+    <div class="week-range" id="weekRange">گزارش هفته</div>
+    <div class="week-chart" id="weekChart">
+      <div class="week-empty">با انجام کارهای روزانه‌ات، نمودار صورتی اینجا کم‌کم پررنگ می‌شه. 🌸</div>
+    </div>
+    <div class="week-legend"><span class="legend-light"></span> کمتر انجام‌شده <span class="legend-dark"></span> بیشتر انجام‌شده</div>
+  </section>
+  <div class="foot">ساخته شده با عشق، برای روزهای قشنگ‌تر تو <span class="sparkle">♡</span></div>
+</div>
+
+<script>
+const dateEl=document.getElementById('date');
+
+const scheduleData={
+ even:[
+ ['۷–۸','خواب','بیداری','خواب','خواب','بیداری','اختیاری / آزاد','خواب و استراحت'],
+ ['۸–۱۰','مطالعه','دانشگاه','مطالعه','مطالعه','کلاس احتمال','مطالعه اختیاری','خانواده'],
+ ['۱۰–۱۲','مطالعه','دانشگاه','مطالعه','مطالعه','استراحت','سوزن‌دوزی اختیاری','خانواده'],
+ ['۱۲–۱۴','دانشگاه و ناهار','ناهار','ناهار','ناهار','ناهار','ناهار و استراحت','مهمانی و خانواده'],
+ ['۱۴–۱۶','استراحت','مطالعه','کلاس احتمال','سوزن‌دوزی','کلاس ریاضی','کارهای عقب‌افتاده اختیاری','استراحت'],
+ ['۱۶–۱۸','سوزن‌دوزی','سوزن‌دوزی','استراحت','استراحت','کلاس ریاضی','تجوید و سوزن‌دوزی اختیاری','وقت آزاد'],
+ ['۱۸–۲۰','تجوید و استراحت','فارسی','سوزن‌دوزی','کلاس ریاضی','استراحت','شام، محمد و تفریح','خانواده و محمد'],
+ ['۲۰–۲۲','شام و محمد ❤️','شام و محمد ❤️','شام و محمد ❤️','شام و محمد ❤️','شام و محمد ❤️','شام، محمد و تفریح','خانواده و محمد'],
+ ['۲۲–۲۴','وقت آزاد و خواب','وقت آزاد و خواب','وقت آزاد و خواب','وقت آزاد و خواب','وقت آزاد و خواب','استراحت و خواب','استراحت و خواب']
+ ],
+ odd:[
+ ['۷–۸','خواب','بیداری','خواب','خواب','خواب','اختیاری / آزاد','خواب و استراحت'],
+ ['۸–۱۰','مطالعه','دانشگاه','مطالعه','مطالعه','مطالعه','مطالعه اختیاری','خانواده'],
+ ['۱۰–۱۲','مطالعه','دانشگاه','مطالعه','مطالعه','استراحت','سوزن‌دوزی اختیاری','خانواده'],
+ ['۱۲–۱۴','سوزن‌دوزی و ناهار','ناهار','ناهار','ناهار','ناهار','ناهار و استراحت','مهمانی و خانواده'],
+ ['۱۴–۱۶','سوزن‌دوزی','مطالعه','کلاس احتمال','سوزن‌دوزی','کلاس ریاضی','کارهای عقب‌افتاده اختیاری','استراحت'],
+ ['۱۶–۱۸','تجوید و استراحت','سوزن‌دوزی','استراحت','استراحت','کلاس ریاضی','تجوید و سوزن‌دوزی اختیاری','وقت آزاد'],
+ ['۱۸–۲۰','وقت آزاد','فارسی','فارسی','کلاس ریاضی','استراحت','شام، محمد و تفریح','خانواده و محمد'],
+ ['۲۰–۲۲','شام و محمد ❤️','شام و محمد ❤️','شام و محمد ❤️','شام و محمد ❤️','شام و محمد ❤️','شام، محمد و تفریح','خانواده و محمد'],
+ ['۲۲–۲۴','وقت آزاد و خواب','وقت آزاد و خواب','وقت آزاد و خواب','وقت آزاد و خواب','وقت آزاد و خواب','استراحت و خواب','استراحت و خواب']
+ ]
+};
+function renderSchedule(which){
+ const body=document.getElementById('scheduleBody');
+ body.innerHTML=scheduleData[which].map(row=>'<tr>'+row.map((cell,i)=>`<td class="${i===6?'optional-cell':i===7?'off-cell':''}">${cell}</td>`).join('')+'</tr>').join('');
+ const even=which==='even';
+ document.getElementById('evenWeekBtn').classList.toggle('active',even);
+ document.getElementById('oddWeekBtn').classList.toggle('active',!even);
+ document.getElementById('evenWeekBtn').setAttribute('aria-pressed',String(even));
+ document.getElementById('oddWeekBtn').setAttribute('aria-pressed',String(!even));
+ document.getElementById('scheduleHint').textContent=even?'برنامه هفته زوج — کلاس‌ها و فعالیت‌های هر روز جداگانه نمایش داده شده‌اند.':'برنامه هفته فرد — کلاس‌ها و فعالیت‌های هر روز جداگانه نمایش داده شده‌اند.';
+}
+renderSchedule('even');
+let selectedWeekType=localStorage.getItem('planner-week-type')||'even';
+renderSchedule(selectedWeekType);
+function setWeekType(which){selectedWeekType=which;localStorage.setItem('planner-week-type',which);renderSchedule(which);load()}
+document.getElementById('evenWeekBtn').addEventListener('click',()=>setWeekType('even'));
+document.getElementById('oddWeekBtn').addEventListener('click',()=>setWeekType('odd'));
+function classesForDay(day){
+ const plans={
+  6:[{id:'class-sat',time:'۱۲ تا ۱۴',name:'حضور در دانشگاه / کلاس شنبه'}],
+  0:[{id:'class-sun',time:'۸ تا ۱۲',name:'کلاس‌های یکشنبه'}],
+  1:[{id:'class-mon-prob',time:'۱۴ تا ۱۶',name:'کلاس احتمال'}],
+  2:[{id:'class-tue-math',time:'۱۸ تا ۲۰',name:'کلاس ریاضی'}],
+  3:[...(selectedWeekType==='even'?[{id:'class-wed-prob',time:'۸ تا ۱۰',name:'کلاس احتمال'}]:[]),{id:'class-wed-math',time:'۱۴ تا ۱۸',name:'کلاس ریاضی'}]
+ };
+ return plans[day]||[];
+}
+function updateClassPanel(){
+ const day=parseDate(dateEl.value).getDay();
+ const list=document.getElementById('todayClassesList');
+ const classes=classesForDay(day);
+ document.getElementById('classWeekLabel').textContent=selectedWeekType==='even'?'📅 برنامه امروز — هفته زوج':'📅 برنامه امروز — هفته فرد';
+ list.innerHTML=classes.length?classes.map(c=>`<label class="class-check"><input type="checkbox" data-id="${c.id}"><span><b>${c.name}</b><br><small>${c.time}</small></span></label>`).join(''):'<div class="class-empty">امروز کلاسی نداری؛ به خودت برس و از روزت لذت ببر 🌷</div>';
+}
+
+const boxes=[...document.querySelectorAll('input[type=checkbox]')];
+const trackedBoxes=boxes.filter(b=>!b.dataset.id.startsWith('qaza-'));
+const classBoxes=()=>[...document.querySelectorAll('#todayClassesList input[type=checkbox]')];
+const studyBox=boxes.find(b=>b.dataset.id==='study');
+const studyLabel=studyBox.closest('label');
+function selectedDay(){return parseDate(dateEl.value).getDay()} // Sunday=0, Thursday=4, Friday=5, Saturday=6
+function isStudyOptionalOrOff(){return selectedDay()===4 || selectedDay()===5}
+function dailyTrackedBoxes(){return [...trackedBoxes.filter(b=>b!==studyBox || !isStudyOptionalOrOff()),...classBoxes()]}
+function updateStudyDay(){
+  const day=selectedDay(), note=document.getElementById('studyDayNote');
+  studyLabel.classList.toggle('optional-study',day===4);
+  if(day===5){studyBox.checked=false;studyBox.disabled=true;note.textContent='جمعه روز استراحت و خانواده‌ست؛ امروز درس دانشگاه نداری. 🌷'}
+  else if(day===4){studyBox.disabled=false;note.textContent='پنجشنبه اختیاریه؛ اگر مهمون داشتین یا فرصت نشد، هیچ اشکالی نداره. 💗'}
+  else {studyBox.disabled=false;note.textContent='برنامه اصلی مطالعه: ۲ تا ۳ ساعت، با استراحت‌های کوتاه.'}
+}
+const timeFields=[...document.querySelectorAll('input[type=time][data-time]')];
+const prayerBoxes=trackedBoxes.filter(b=>b.dataset.id.startsWith('prayer-'));
+const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+const pad=n=>String(n).padStart(2,'0');
+function localISO(d){return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`}
+function parseDate(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)}
+function today(){return localISO(new Date())}
+dateEl.value=today();
+let lastPercent=0;
+function key(date=dateEl.value){return 'daily-beautiful-'+date}
+function readDay(date){
+  try{return JSON.parse(localStorage.getItem(key(date))||'{}')}catch(e){return {}}
+}
+function save(){
+  const data={};
+  if(selectedDay()===5)studyBox.checked=false;
+  boxes.forEach(b=>data[b.dataset.id]=b.checked);
+  classBoxes().forEach(b=>data[b.dataset.id]=b.checked);
+  timeFields.forEach(t=>data[t.dataset.time]=t.value);
+  localStorage.setItem(key(),JSON.stringify(data));
+  update(true);
+}
+function load(){
+  updateStudyDay();
+  updateClassPanel();
+  const saved=readDay();
+  boxes.forEach(b=>b.checked=!!saved[b.dataset.id]);
+  classBoxes().forEach(b=>{b.checked=!!saved[b.dataset.id];b.addEventListener('change',save)});
+  if(selectedDay()===5)studyBox.checked=false;
+  timeFields.forEach(t=>t.value=saved[t.dataset.time]||'');
+  update(false);
+}
+function update(celebrate=false){
+  updateStudyDay();
+  const activeBoxes=dailyTrackedBoxes();
+  const done=activeBoxes.filter(b=>b.checked).length,total=activeBoxes.length;
+  const p=total?Math.round(done/total*100):0;
+  document.getElementById('percent').textContent=fa(p)+'٪';
+  document.getElementById('ring').style.background=`conic-gradient(var(--pink) ${p*3.6}deg,#f7e5ec 0deg)`;
+  document.getElementById('progressTitle').textContent=p===100?'تو ترکوندیییی! 🎉💗':p===0?'شروع قشنگت مبارک! 🌸':'داری عالی پیش میری! 💗';
+  document.getElementById('progressText').textContent=p===100?'همه‌ی کارهای امروزت انجام شد؛ این جشن کوچولوی توئه!':`${fa(done)} تا از ${fa(total)} کار انجام شده. قدم‌به‌قدم جلو برو.`;
+  const prayerDone=prayerBoxes.filter(b=>b.checked).length;
+  document.getElementById('prayerSummary').textContent=`${fa(prayerDone)} از ۵ نماز ثبت شده`;
+  renderWeek();
+  if(celebrate && p===100 && lastPercent<100) fireworks();
+  lastPercent=p;
+}
+function weekStart(date){
+  const d=parseDate(date);
+  const day=d.getDay(); // Sunday=0; Persian week starts Saturday.
+  d.setDate(d.getDate()-(day+1)%7);
+  return d;
+}
+function renderWeek(){
+  const selected=parseDate(dateEl.value), start=weekStart(dateEl.value);
+  const end=new Date(start);end.setDate(start.getDate()+6);
+  document.getElementById('weekRange').textContent=
+    `گزارش هفته: ${fa(start.getDate())}/${fa(start.getMonth()+1)} تا ${fa(end.getDate())}/${fa(end.getMonth()+1)}`;
+  const host=document.getElementById('weekChart');
+  const days=[];
+  for(let i=0;i<7;i++){const d=new Date(start);d.setDate(start.getDate()+i);days.push(localISO(d))}
+  const labels=trackedBoxes.map(b=>{
+    const title=b.closest('label')?.querySelector('.task-title');
+    if(title)return title.textContent.trim();
+    const text=[...b.closest('label').querySelectorAll('span')].map(x=>x.textContent.trim()).filter(Boolean).join(' ');
+    return text.replace(/[🌅☀️🌤️🌇🌙📖📚🧵🧴🍓]/gu,'').trim() || b.dataset.id;
+  });
+  const ids=trackedBoxes.filter(b=>!b.dataset.id.startsWith('class-')).map(b=>b.dataset.id);
+  host.innerHTML='';
+  ids.forEach((id,index)=>{
+    let count=0, eligible=0;
+    days.forEach(day=>{
+      const dow=parseDate(day).getDay();
+      if(id==='study' && (dow===4 || dow===5)) return; // Thursday is optional; Friday is off.
+      eligible++;
+      if(readDay(day)[id])count++;
+    });
+    const percent=eligible?Math.round(count/eligible*100):0;
+    const row=document.createElement('div');row.className='week-row';
+    const name=document.createElement('div');name.className='week-name';name.textContent=(labels[index]||id)+(id==='study'?' (۵ روز اصلی)':'');
+    const track=document.createElement('div');track.className='week-track';
+    const fill=document.createElement('div');fill.className='week-fill';fill.style.width=percent+'%';
+    // Darker pink means the task was completed on more days this week.
+    fill.style.opacity=String(0.35+(percent/100)*0.65);
+    track.appendChild(fill);
+    const value=document.createElement('div');value.className='week-value';value.textContent=fa(percent)+'٪';
+    row.append(name,track,value);host.appendChild(row);
+  });
+  if(!ids.length)host.innerHTML='<div class="week-empty">هنوز کاری برای نمایش نیست. 🌸</div>';
+}
+function fireworks(){
+  const layer=document.getElementById('confettiLayer');
+  layer.innerHTML='';
+  const banner=document.createElement('div');
+  banner.className='celebrate-banner';
+  banner.innerHTML='آفرین قهرمانِ من! 🎉💗<small>امروز رو فوق‌العاده ساختی ✨</small>';
+  document.body.appendChild(banner);
+  const colors=['#f5a6c2','#e477a1','#c65f89','#f8c9da','#c7b9f4','#f4d38b','#ffffff','#9edcc0','#a8d9f0'];
+  const symbols=['✦','✧','★','💗','✨'];
+  // Three energetic waves of confetti and sparkles across the whole screen.
+  for(let wave=0;wave<3;wave++){
+    setTimeout(()=>{
+      for(let i=0;i<115;i++){
+        const piece=document.createElement('i');
+        const isStar=Math.random()<.22;
+        piece.className='confetti-piece'+(isStar?' star':'');
+        piece.textContent=isStar?symbols[Math.floor(Math.random()*symbols.length)]:'';
+        piece.style.left=(Math.random()*100)+'vw';
+        piece.style.top=(-8-Math.random()*35)+'px';
+        piece.style.background=isStar?'transparent':colors[Math.floor(Math.random()*colors.length)];
+        piece.style.color=colors[Math.floor(Math.random()*colors.length)];
+        piece.style.setProperty('--drift',(Math.random()*360-180)+'px');
+        piece.style.animationDelay=(Math.random()*.35)+'s';
+        piece.style.animationDuration=(2.5+Math.random()*1.8)+'s';
+        piece.style.transform=`rotate(${Math.random()*360}deg)`;
+        layer.appendChild(piece);
+      }
+    },wave*650);
+  }
+  setTimeout(()=>{layer.innerHTML='';banner.remove()},6500);
+}
+boxes.forEach(b=>b.addEventListener('change',save));
+timeFields.forEach(t=>t.addEventListener('change',save));
+dateEl.addEventListener('change',load);
+document.getElementById('prevDay').addEventListener('click',()=>{const d=parseDate(dateEl.value);d.setDate(d.getDate()-1);dateEl.value=localISO(d);load()});
+document.getElementById('nextDay').addEventListener('click',()=>{const d=parseDate(dateEl.value);d.setDate(d.getDate()+1);dateEl.value=localISO(d);load()});
+document.getElementById('todayBtn').addEventListener('click',()=>{dateEl.value=today();load()});
+document.getElementById('reset').addEventListener('click',()=>{if(confirm('تیک‌ها و ساعت‌های این روز پاک بشن؟')){localStorage.removeItem(key());load()}});
+load();
+</script>
+</body>
+</html>
